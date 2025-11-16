@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Bordo</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Diário de Bordo</h1>
+    <button id="installBtn" class="btn secondary hidden">Instalar app</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Nova entrada</h2>
+      <form id="entryForm" autocomplete="off">
+        <label for="title">Título</label>
+        <input id="title" name="title" type="text" required maxlength="80" placeholder="Ex.: Estudos de hoje">
+
+        <label for="date">Data</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="description">Descrição</label>
+        <textarea id="description" name="description" rows="4" required placeholder="Descreva seu dia, objetivos, aprendizados..."></textarea>
+
+        <button type="submit" class="btn primary">Adicionar entrada</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Minhas entradas</h2>
+      <p id="emptyState" class="muted">Nenhuma entrada ainda. Comece registrando o seu dia!</p>
+      <ul id="entriesList" class="entries"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Diário de Bordo · PWA</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
